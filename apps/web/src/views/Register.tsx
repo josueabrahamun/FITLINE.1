@@ -1,50 +1,41 @@
-import React, { useState } from "react";
-import { Link } from "react-router-dom";
-import AuthLayout from "../components/AuthLayout";
+import type React from "react"
+
+import { useState } from "react"
+import Link from "next/link"
+import AuthLayout from "../components/AuthLayout"
 
 export default function Register() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [confirm, setConfirm] = useState("");
-  const [showPwd, setShowPwd] = useState(false);
-  const [error, setError] = useState("");
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
+  const [confirm, setConfirm] = useState("")
+  const [showPwd, setShowPwd] = useState(false)
+  const [error, setError] = useState("")
 
   const onSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError("");
+    e.preventDefault()
+    setError("")
     if (password !== confirm) {
-      setError("Las contraseñas no coinciden");
-      return;
+      setError("Las contraseñas no coinciden")
+      return
     }
     try {
-      // Lógica real: createUserWithEmailAndPassword(auth, email, password)
-      console.log({ email, password });
+      // Lógica real de registro
+      console.log({ email, password })
       // navegación al dashboard si todo OK
     } catch (err: any) {
-      setError(err?.message || "Error al registrarte");
+      setError(err?.message || "Error al registrarte")
     }
-  };
+  }
 
   return (
-    <AuthLayout
-      title="Create Account"
-      subtitle="Join FitLife today"
-      rightHeader={
-        <Link
-          to="/login"
-          className="text-sm px-3 py-1.5 rounded-full border border-gray-300 hover:bg-gray-50"
-        >
-          Back to login
-        </Link>
-      }
-    >
+    <AuthLayout title="Crear Cuenta" subtitle="Únete a FitLine hoy">
       <form onSubmit={onSubmit} className="space-y-4">
         <div>
-          <label className="block text-sm font-medium mb-1">Email</label>
+          <label className="block text-sm font-medium mb-1">Correo electrónico</label>
           <input
-            className="w-full border rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-gray-900"
+            className="w-full border border-gray-300 rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-black"
             type="email"
-            placeholder="you@fitlife.com"
+            placeholder="tu@fitline.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
@@ -53,9 +44,9 @@ export default function Register() {
         </div>
 
         <div>
-          <label className="block text-sm font-medium mb-1">Password</label>
+          <label className="block text-sm font-medium mb-1">Contraseña</label>
           <input
-            className="w-full border rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-gray-900"
+            className="w-full border border-gray-300 rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-black"
             type={showPwd ? "text" : "password"}
             placeholder="******"
             value={password}
@@ -67,17 +58,17 @@ export default function Register() {
 
         <div>
           <div className="flex items-center justify-between mb-1">
-            <label className="block text-sm font-medium">Confirm password</label>
+            <label className="block text-sm font-medium">Confirmar contraseña</label>
             <button
               type="button"
               className="text-xs text-gray-600 hover:underline"
               onClick={() => setShowPwd((s) => !s)}
             >
-              {showPwd ? "Hide" : "Show"}
+              {showPwd ? "Ocultar" : "Mostrar"}
             </button>
           </div>
           <input
-            className="w-full border rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-gray-900"
+            className="w-full border border-gray-300 rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-black"
             type={showPwd ? "text" : "password"}
             placeholder="******"
             value={confirm}
@@ -91,18 +82,18 @@ export default function Register() {
 
         <button
           type="submit"
-          className="w-full mt-2 rounded-full bg-gray-900 text-white py-2.5 font-semibold hover:bg-black transition"
+          className="w-full mt-2 rounded-full bg-black text-white py-2.5 font-semibold hover:bg-gray-800 transition"
         >
-          Create account
+          Crear cuenta
         </button>
 
         <p className="text-center text-sm text-gray-600 mt-3">
-          Already have an account?{" "}
-          <Link to="/login" className="text-red-600 hover:underline">
-            Login
+          ¿Ya tienes cuenta?{" "}
+          <Link href="/login" className="text-black font-medium hover:underline">
+            Inicia sesión
           </Link>
         </p>
       </form>
     </AuthLayout>
-  );
+  )
 }

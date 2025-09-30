@@ -1,3 +1,4 @@
+// AppRouter.tsx
 import React from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import Home from "../views/Home";
@@ -9,7 +10,8 @@ import NotFound from "../views/NotFound";
 export default function AppRouter() {
   return (
     <Routes>
-      <Route path="/" element={<Navigate to="/home" replace />} />
+      
+      <Route path="/" element={<Navigate to="/login" replace />} />
       <Route path="/home" element={<Home />} />
       <Route path="/dashboard" element={<Dashboard />} />
       {/* Auth */}
